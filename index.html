@@ -407,9 +407,14 @@ footer{margin:40px 0 80px;color:var(--ink2);font-size:12.5px;border-top:1px soli
       return { s:s, sc:sc };
     });
     scored.sort(function(a, b){ return b.sc - a.sc; });
-    return scored.slice(0, 8).filter(function(x){ return x.sc > 0; })
-      .sort(function(a, b){ return a.s.t - b.s.t; })
-      .map(function(x){ return '[' + fmt(x.s.t) + '] ' + x.s.x; }).join('\n');
+    var top = scored.slice(0, 6).filter(function(x){ return x.sc > 0; });
+    var keep = {};
+    top.forEach(function(x){ keep[x.s.t] = true; });
+    SEG.forEach(function(sg){
+      top.forEach(function(x){ if (Math.abs(sg.t - x.s.t) <= 22) keep[sg.t] = true; });
+    });
+    var picked = SEG.filter(function(sg){ return keep[sg.t]; }).slice(0, 12);
+    return picked.map(function(sg){ return '[' + fmt(sg.t) + '] ' + sg.x; }).join('\n');
   }
   function ask(q){
     q = String(q || '').trim();
