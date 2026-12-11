@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التليفون الأسود · حكاوي الضلمة الحلقة 3</title>
+<meta name="description" content="الحلقة كاملة، وخريطة ذهنية كل نقطة فيها تقفز للثانية، وملخص عربي وإنجليزي، وشات يجاوب من كلام الحلقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{
+  --ink:#251f21; --ink2:#585254; --ink4:#a9a5a7; --hair:#eae9ea; --page:#ffffff; --raised:#f4efec;
+  --teal:#2f7f6c; --teal-soft:#e7f1ee; --red:#c92a36; --shadow:0 12px 40px rgba(25,18,20,.14);
+  --ar:'IBM Plex Sans Arabic',system-ui,'Segoe UI',sans-serif; --en:'Libre Franklin',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font-family:var(--ar);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+html[lang="en"] body{font-family:var(--en)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 36px}}
+
+/* header */
+.top{border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--en);font-weight:800;letter-spacing:-.02em;font-size:15px}
+.btn{font:inherit;font-size:13px;border:1px solid var(--hair);background:var(--page);color:var(--ink2);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#000;color:#fff}
+
+h1{font-size:28px;line-height:1.25;margin:28px 0 6px;letter-spacing:-.02em}
+@media(min-width:768px){h1{font-size:36px}}
+.fact{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.intro{color:var(--ink);margin:0 0 24px;max-width:62ch}
+h2{font-size:21px;margin:34px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 14px}
+
+/* player */
+.player{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-hold{margin-bottom:8px}
+#ph{height:0}
+@media(min-width:900px){
+  .player{max-width:900px;margin-inline:auto}
+  body.float .player-hold{position:fixed;bottom:16px;inset-inline-start:16px;width:min(380px,40vw);z-index:40;background:var(--page);padding:6px;border-radius:16px;box-shadow:var(--shadow);margin:0}
+  body.float .player{border-radius:12px;max-width:none}
+  body.float .nowbar{font-size:12px;padding-top:6px;min-height:22px}
+  body.float .nowbar .full{display:none}
+}
+.nowbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);padding:8px 2px 0;min-height:28px}
+.nowbar b{color:var(--teal)}
+
+/* map */
+.ctl{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree{max-width:760px}
+.row{display:flex;align-items:flex-start;gap:6px;padding-block:1px}
+.row.kid{border-inline-start:1px solid var(--hair);margin-inline-start:14px}
+.tg{flex:0 0 auto;width:30px;height:30px;margin-top:5px;border:1px solid var(--hair);border-radius:6px;background:var(--page);color:var(--ink2);font-size:15px;line-height:1;cursor:pointer}
+.tg:hover{border-color:var(--teal);color:var(--teal)}
+.dot{flex:0 0 auto;width:6px;height:6px;margin:17px 11px 0;border-radius:50%;background:var(--ink4)}
+.node{flex:1 1 auto;min-width:0;display:block;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;background:none;border:0;font:inherit;color:inherit}
+.node:hover{background:var(--raised)}
+.node.on{background:var(--teal-soft)}
+.node-line{display:flex;align-items:baseline;gap:10px}
+.node-t{flex:1 1 auto;font-weight:600;font-size:14.5px}
+.node-m{flex:0 0 auto;font-size:12px;color:var(--ink2);font-variant-numeric:normal;direction:ltr}
+.node.on .node-m{color:var(--teal);font-weight:600}
+.node-s{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+
+/* timestamps */
+.ts{display:inline-flex;align-items:center;min-height:24px;padding:0 6px;margin-inline:2px;border:1px solid var(--hair);border-radius:6px;background:var(--page);color:var(--ink2);font-size:12px;cursor:pointer;direction:ltr;vertical-align:baseline;font:inherit;font-size:12px}
+.ts:hover{border-color:var(--teal);color:var(--teal)}
+
+/* summary */
+.blk{margin:0 0 18px;max-width:72ch}
+.blk h3{font-size:15px;margin:0 0 6px}
+.blk p{margin:0 0 10px;line-height:1.8}
+.en{max-width:72ch;border-top:1px solid var(--hair);margin-top:24px;padding-top:18px;text-align:left;direction:ltr}
+.en h3.kicker{font-family:var(--en);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+
+/* transcript + search */
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input[type=search]{flex:1 1 220px;font:inherit;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;background:var(--page);color:var(--ink);min-height:44px}
+input[type=search]:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--hair);border-radius:999px;background:var(--page);color:var(--ink2);cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.list{list-style:none;margin:0 0 14px;padding:0;max-width:80ch}
+.list li{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--hair);font-size:14px;line-height:1.7}
+.list li .ts{flex:0 0 auto;margin-top:2px}
+.empty{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.note{background:var(--raised);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);max-width:80ch}
+footer{margin:40px 0 80px;color:var(--ink2);font-size:12.5px;border-top:1px solid var(--hair);padding-top:14px}
+
+/* chat */
+.chatbtn{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.chatbtn:hover{background:#000}
+.panel{position:fixed;inset-inline-end:16px;bottom:16px;z-index:70;width:min(420px,calc(100vw - 32px));height:min(72vh,600px);background:var(--page);border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden}
+.panel.open{display:flex}
+.panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--hair)}
+.panel header h4{margin:0;font-size:14px}
+.log{flex:1 1 auto;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg.q{align-self:flex-start;background:var(--raised)}
+.msg.a{align-self:flex-end;background:var(--teal-soft)}
+.msg.err{align-self:center;color:var(--red);background:#fdecee;font-size:13px}
+.msg.wait{align-self:flex-end;background:var(--teal-soft);color:var(--ink2)}
+.logintro{font-size:13px;color:var(--ink2);margin:0 0 4px}
+.chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--hair)}
+.chatform input{flex:1 1 auto}
+.chatfoot{font-size:11.5px;color:var(--ink4);padding:0 12px 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap in">
+  <span class="brand">حكاوي الضلمة</span>
+  <button class="btn" id="lang" type="button">English</button>
+</div></div>
+
+<main class="wrap">
+  <h1 id="title">التليفون الأسود</h1>
+  <p class="fact" id="fact">حكاوي الضلمة · الحلقة 3 · 13:07</p>
+  <p class="intro" id="intro"></p>
+
+  <div id="ph"></div>
+  <div class="player-hold">
+    <div class="player" id="player"><iframe id="frame" src="" title="التليفون الأسود — حكاوي الضلمة، الحلقة 3" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="nowbar" id="nowbar"></div>
+  </div>
+
+  <h2 id="mapH">الخريطة الذهنية</h2>
+  <p class="sub" id="mapSub"></p>
+  <div class="ctl">
+    <button class="btn" id="openAll" type="button"></button>
+    <button class="btn" id="foldAll" type="button"></button>
+  </div>
+  <ul class="tree" id="tree"></ul>
+
+  <h2 id="sumH">الملخص</h2>
+  <p class="sub" id="sumSub"></p>
+  <div id="sumAr"></div>
+  <div class="en" id="sumEn"></div>
+
+  <h2 id="findH"></h2>
+  <p class="sub" id="findSub"></p>
+  <div class="searchrow"><input type="search" id="q" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <ul class="list" id="hits" hidden></ul>
+  <p class="empty" id="noHits" hidden></p>
+
+  <h2 id="trH"></h2>
+  <p class="sub" id="trSub"></p>
+  <ul class="list" id="tr"></ul>
+  <button class="btn" id="trMore" type="button"></button>
+
+  <footer id="foot"></footer>
+</main>
+
+<button class="chatbtn" id="chatBtn" type="button">💬 <span id="chatBtnTxt">اسأل عن الحلقة</span></button>
+<section class="panel" id="panel" aria-label="chat">
+  <header>
+    <h4 id="panelH">اسأل عن الحلقة</h4>
+    <button class="btn" id="closeChat" type="button" aria-label="close">✕</button>
+  </header>
+  <div class="log" id="log"></div>
+  <form class="chatform" id="chatForm">
+    <input type="search" id="chatQ" autocomplete="off">
+    <button class="btn solid" id="send" type="submit">↩</button>
+  </form>
+  <div class="chatfoot" id="chatFoot"></div>
+</section>
+
+<script>const DATA = {"videoId":"fBjkP1xyQtw","duration":787,"segments":[{"t":2,"x":"طنطا شارع صغير مالوش اسم على الخريطه صيدليه مفتوحه والباقي كله نايم الساعه"},{"t":13,"x":"قربت على لاثه والمطر بينزل لوحده على الاسفل من غير صوت عربيات"},{"t":21,"x":"جوه هاني قاعد على الكاونتر صيدلي عنده 25 سنه وشغال ورديه الليل"},{"t":29,"x":"بقى له شهرين أبوه على الغسيل الكلوي والفلوس ناقصه والماجستير محتاج مصاريف"},{"t":38,"x":"فالليل بقى هو اللي بيدفع خلص الفصل ده يا هاني وبعدين كوبايه قهوه تثانيه"},{"t":45,"x":"زباين قليلين وقهوه كتير وكتاب مفتوح على الكاونتر اول يوم ليه الدكتور فتحي صاحب"},{"t":55,"x":"الصيدليه نداه راجل في صوته كانه خايف حد يسمعه"},{"t":63,"x":"و3 ثوان اسمع يا هاني، تلات قواعد في الصيدليه دي ومش هزار اولا"},{"t":72,"x":"الباب ما يتفتحش بعد الـ١٢ حتى لو حد قال لك انا عيان ومحتاج ثانيا"},{"t":81,"x":"المخزن تحت ما يتنزلوش الساعة ٣ إلا اي حاجه ناقصه استنى الصبح وثالثا"},{"t":91,"x":"التليفون الأسود اللي على الرف، لو رنّ ما تردش عليه ليه يا دكتور مين"},{"t":99,"x":"اللي بيتصل ما تردش عليه مهما رن مهما طال"},{"t":106,"x":"ما تردش هاني ضحك افتكرها هزار راجل عجوز بيخوف"},{"t":113,"x":"العيل الجديد بس الدكتور فتحي ماضحكش راح على المكتب وقعد ووشه اصفر"},{"t":122,"x":"اللي كان قابلك سمعها شهرين وما ردش وفي الاخر مشي وساب مفاتيحه على الكونتر"},{"t":132,"x":"هاني خد المفاتيح وقال حاضر يا دكتور وقال لنفسه ان الراجل بيهزر"},{"t":140,"x":"الشهر الاول عدى هادي الشهر الثاني امان"},{"t":146,"x":"60 ليله والتليفون الاسود ساكت في ليله عم"},{"t":153,"x":"صابر بتاع الكشري اللي قصاد الصيدليه دخل يسال على حاجه للضغط انت قاعد هنا لوحدك"},{"t":161,"x":"لحد الصبح يا ابني الصيدليه دي فاضيه بالليل ليه؟"},{"t":165,"x":"الناس بتنام يا عم صابر وانا بذاكر في الوقت بيمشي طيب ما تسمعش كلام غير اللي في ودانك"},{"t":173,"x":"تصبح على خير هاني ضحك وقال تصبح على خير بس وقف يفكر يعني ايه ما تسمعش"},{"t":184,"x":"لحد الليله الـ٦١ إلا دقيقة"},{"t":193,"x":"المطر نازل جامد والشارع فاضي تماما وفجاه"},{"t":200,"x":"التليفون الاسود رن مش زي رنه الموبايل رنه قديمه تقيله"},{"t":210,"x":"كان حد بيشد سلك في الحيطه لا لا لا انا مش سامع حاجه"},{"t":217,"x":"هاني رفع راسه وبص للرف الرنه طولت"},{"t":223,"x":"دقيقه دقيقتين وكل ما تطول بتعلى اكتر لحد ما ازاز"},{"t":232,"x":"الرفوف بدا يتهز يا ساتر ده ايه ده"},{"t":238,"x":"هاني افتكر القاعده بس ايده طلعت لوحدها ورفعت السماعه"},{"t":246,"x":"سكوت بعدين نفس خفيف"},{"t":252,"x":"بعدين صوت بنت صغيره مبحوح من العياط"},{"t":260,"x":"عمو عمو الدكتور ايوه مين معايا"},{"t":266,"x":"عمو اخويا سخنه قوي سخنه قوي خالص وماما مش عارفه تعمل ايه"},{"t":273,"x":"طيب ايه دي يا حبيبتي انت فين احنا في العماره اللي ورا الصيدليه الدور الثالث"},{"t":281,"x":"هاني حسّ إن دمه نشف الصيدليه دي وراها ارض فاضيه من اول يوم شغل يا حبيبتي ما"},{"t":290,"x":"فيش عماره ورا الصيدليه انا واقف هنا كل ليله لا يا عم احنا هنا ومستني ايدك"},{"t":297,"x":"وقفلت الخط رجع نغمه ميته طويله كان حد لسه ماسك"},{"t":305,"x":"السلك هاني قعد ثواني اني مكانه ما فيش حركه"},{"t":315,"x":"وبعدين التليفون رن تاني عمو اخويا بقى بيتنفس بصعوبه"},{"t":324,"x":"وانا خايفه استني استني بس انا تعالى يا عمو انت قريب احنا شايفين نور"},{"t":332,"x":"الصيدليه من الشباك هاني بص للشباك الشباك اللي وراه ارض فاضيه"},{"t":341,"x":"بره الضلمه بس انا جاي سامعه انا جاي"},{"t":349,"x":"حط دواء الحراره والترمومتر في شنطه ونسي القاعده الاولى فتح الباب الخلفي وخرج في"},{"t":358,"x":"المطر الشارع كان ساكت بشكل غريب وفي الارض"},{"t":365,"x":"الفاضيه وقفت عماره قديمه ثلاث ادوار شبابيكها سودا الا شباك واحد في الدور"},{"t":374,"x":"الثالث في نور شمعه بيرتعش هاني مشي ناحيه العماره ورجليه تثقيله"},{"t":384,"x":"الباب كان مفتوح السلم كله تراب وفي ريحه حريق قديم ريحه"},{"t":391,"x":"حيطه اتحرقت من 20 سنه طلع الدور الاول"},{"t":396,"x":"سمع خطوات فوق وقفت طلعت تاني حس بنفس"},{"t":403,"x":"وراه لف بسرعه ما فيش حد مين هنا في حد ما فيش اجابه"},{"t":412,"x":"بس في الدور الثالث الباب كان مفتوح والنور جاي منه"},{"t":419,"x":"اوضه صغيره ما فيهاش غير سرير على السرير ولد صغير نايم جنب جنبه بنت"},{"t":428,"x":"واقفه ايديها على بقها وشعرها مبلول وعينيها على الباب"},{"t":437,"x":"انت جيت انت اول واحد بيطلع وفي الركن ست قاعده ظهرها ليه ساكته خالص"},{"t":447,"x":"شعرها مغطي وشها انا الدكتور هاتي ايدك انت اسمك ايه"},{"t":454,"x":"اسمي سلمى واخويا اسمه يوسف هو مش بيرد عليا من امبارح."},{"t":462,"x":"هاني قرب من الولد وحط ايده على جبهته."},{"t":467,"x":"سقعه سقعه زي التلج حط صباعه على رقبته"},{"t":473,"x":"ما فيش نبض بس الصدر بيطلع وينزل ببطء زي حاجه بتتنفس لوحدها."},{"t":483,"x":"يا ربي ايه ده؟"},{"t":486,"x":"رجع بصله وبعدين بص للبنت انا مش عارفه اعمل ايه أنا ندهت كتير ما"},{"t":495,"x":"حدش سمعني غير انت البنت رفعت ايدها المرتعشه وحطت في ايده"},{"t":501,"x":"ورقايه 5 جنيه قديمه لونها باهت. شكرًا يا عمو انت اول واحد يطلعه"},{"t":511,"x":"والست اللي في الركن لفت وشها بالراحه راح ما كانش فيه وش"},{"t":519,"x":"ظلمه بس ما تمشيش من نفس الباب صوتها كان هادي ومبحوح"},{"t":527,"x":"وجاي من نفس الظلمه ومن غير اي انفعال انت طلعت من الباب اللي بيقفل ارجع من"},{"t":535,"x":"التاني انا مش فاهم مين انت مافيش اجابه بس النور في الاوضه بدا يخفت"},{"t":544,"x":"والولد فتح عينيه وبص له عينه ما كانتش عين"},{"t":550,"x":"حاجه سودا واسعه وبتبص عليه"},{"t":556,"x":"هاني جري نزل السلم وهو بيتعركل والنور بيطفي ورا كل درجه السلم بقى اطول من"},{"t":566,"x":"الاول درجات اكتر والباب تحت بعيد"},{"t":573,"x":"سمع صوت بنت بتبكي وصوت ست بتقول اسمه مرة وتنين"},{"t":583,"x":"وثلاثه خرج من العماره وجري على الصيدليه وقفل الباب الخلفي بالمفتاح وسند عليه وهو"},{"t":592,"x":"بيلهف قعد على الارض لحد الصبح المطر وقف"},{"t":601,"x":"والدنيا بقى فيها نور رمادي الدكتور فتحي وصل وشاف وشه وما سالش حاجه قعد قدامه على"},{"t":611,"x":"الكرسي انت رديت انا اسف يا دكتور انا لازم تعرف"},{"t":618,"x":"هاني حكى كل حاجه البنت والولد والست اللي مالهاش وش"},{"t":627,"x":"والـ٥ جنيه فتحي سكت كتير وبعدين شرب نفس طويل"},{"t":636,"x":"وقال العماره دي اتحرقت من 20 سنه"},{"t":644,"x":"ثلاث ادوار وسبع عائلات في الدور التالت كانوا ست واولادها"},{"t":652,"x":"الست كانت ممرضه في المستشفى التعليمي في ليله برد الولد الصغير سخن"},{"t":661,"x":"اتصلت بالصيدليه كتير وماحدش رد ماحدش طلع الصبح لقوا العماره محروقه"},{"t":671,"x":"والست واولادها جوه يعني البنت اللي بتتكلم دي بقى لها 20 سنه بتتصل"},{"t":677,"x":"كل ليلة الساعة ٣ إلا البنت بتتصل بالصيدليه"},{"t":684,"x":"بتدور على حد يطلع لها 20 سنه وما حدش طلع انت اول واحد"},{"t":693,"x":"هاني بص لايده الخ جنيه لسه فيها وبص على التاريخ المطبوع عليها"},{"t":702,"x":"2005 يا دكتور دي السنه اللي العماره اتحرقت فيها ايوه [تنهّد]"},{"t":709,"x":"نفس السنه وفي اللحظه دي التليفون الأسود رنّ"},{"t":716,"x":"هاني بص لفتحي فتحي: ما تردش"},{"t":723,"x":"بس المره دي هاني سمع الصوت من غير ما يرفع السماعه عمو الدكتور"},{"t":732,"x":"اخويا بقى احسن شكرا انك طلعت بس تعالى تاني بكره عشان"},{"t":738,"x":"الست عايزه تشكرك الخط قفل والتليفون الاسود رجع ساكت وبص"},{"t":748,"x":"على هاني من على الرف هاني ساب الشغل بعد اسبوع وساب المفاتيح"},{"t":755,"x":"على الكاونتر زي اللي قبله بس فيه حاجه واحده ماارفوش"},{"t":762,"x":"البنت لسه بتتصل وبتدور على حد يطلع فلو سمعت تليفون بيرن"},{"t":771,"x":"في وقت غريب فكر مرتين قبل ما ترد حكايه"},{"t":777,"x":"جديده كل يوم نص الليل بالضبط"}],"map":[{"t":"المكان والليلة","e":"The place and the night","m":2,"k":[{"t":"طنطا، شارع صغير من غير اسم","e":"Tanta, a small street with no name","m":2,"s":"صيدلية مفتوحة والباقي كله نايم","es":"a pharmacy open, everything else asleep"},{"t":"قربت على ٣ والمطر نازل لوحده","e":"Almost three, and the rain comes down alone","m":13,"s":"من غير صوت عربيات","es":"no cars, just the rain"}]},{"t":"هاني","e":"Hany","m":21,"k":[{"t":"صيدلي عنده ٢٥ سنة، وردية الليل","e":"A 25-year-old pharmacist on the night shift","m":21},{"t":"أبوه على الغسيل الكلوي والفلوس ناقصة","e":"His father is on dialysis and money is short","m":29,"s":"والماجستير محتاج مصاريف","es":"and the master’s needs fees"}]},{"t":"تلات قواعد من الدكتور فتحي","e":"Three rules from Dr Fathi","m":63,"k":[{"t":"القاعدة الأولى: الباب ما يتفتحش بعد ١٢","e":"Rule one: the door does not open after twelve","m":72,"s":"حتى لو حد قال أنا عيان ومحتاج","es":"even if someone says they are sick and need help"},{"t":"القاعدة التانية: المخزن تحت ما يتنزلوش الساعة ٣","e":"Rule two: nobody goes down to the basement at three","m":81},{"t":"القاعدة التالتة: التليفون الأسود ما تردش عليه","e":"Rule three: the black phone is never answered","m":91,"s":"مهما رنّ ومهما طال","es":"however long it rings"},{"t":"فتحي مش بيهزر: وشه أصفر وساب مفاتيحه ومشي","e":"Fathi is not joking: yellow face, keys left, gone","m":113},{"t":"اللي كان قبله سمعها شهرين وما ردش","e":"The man before him heard it for two months and never answered","m":122,"s":"وفي الآخر مشي وساب المفاتيح على الكاونتر","es":"left the keys on the counter and walked out"}]},{"t":"الليلة ٦١","e":"Night 61","m":146,"k":[{"t":"٦٠ ليلة والتليفون الأسود ساكت","e":"Sixty nights and the black phone stays silent","m":146},{"t":"عم صابر بتاع الكشري: ما تسمعش كلام غير اللي في ودانك","e":"Uncle Saber: listen to nothing but what is in your own ears","m":165},{"t":"الليلة ٦١ إلا دقيقة","e":"Night 61, a minute short","m":184},{"t":"رنة قديمة تقيلة، مش رنة موبايل","e":"An old heavy ring, not a mobile ring","m":200},{"t":"الرنة بتعلى والرفوف بتتهز","e":"The ring grows and the shelves start to shake","m":223},{"t":"إيده طلعت لوحدها ورفعت السماعة","e":"His hand lifts the receiver on its own","m":238}]},{"t":"المكالمة","e":"The call","m":246,"k":[{"t":"صوت بنت صغيرة مبحوح من العياط","e":"A small hoarse girl's voice, worn out from crying","m":252},{"t":"«عمو، أخويا سخن قوي وماما مش عارفة تعمل إيه»","e":"\"Uncle, my brother is burning up and mama does not know what to do\"","m":266},{"t":"«احنا في العمارة اللي ورا الصيدلية، الدور التالت»","e":"\"We are in the building behind the pharmacy, third floor\"","m":273},{"t":"بس ورا الصيدلية أرض فاضية من أول يوم شغل","e":"But behind the pharmacy is empty ground, and always has been","m":281},{"t":"«احنا هنا ومستنيين إيدك»","e":"\"We are here, waiting for your hand\"","m":290},{"t":"الخط قفل ورجع نغمة ميتة","e":"The line cuts to a dead tone","m":297},{"t":"التليفون رن تاني: «بقى بيتنفس بصعوبة»","e":"The phone rings again: \"he is breathing badly\"","m":315}]},{"t":"العمارة اللي مش موجودة","e":"The building that is not there","m":349,"k":[{"t":"نسي القاعدة الأولى، خد الدوا والترمومتر وخرج","e":"He forgets rule one, packs the medicine and steps out","m":349},{"t":"عمارة قديمة تلات أدوار وقفت في الأرض الفاضية","e":"An old three-storey building stands on the empty lot","m":365,"s":"شباك واحد بنور شمعة بيرتعش","es":"one window lit by a shaking candle"},{"t":"سلم تراب وريحة حريق قديم","e":"Dust on the stairs and the smell of an old fire","m":384},{"t":"خطوات فوقه، ومفيش حد","e":"Footsteps above him, and nobody there","m":396}]},{"t":"الأوضة اللي في الدور التالت","e":"The room on the third floor","m":419,"k":[{"t":"ولد نايم وبنت واقفة إيديها على بقها","e":"A boy asleep and a girl standing with her hand over her mouth","m":419},{"t":"ست قاعدة في الركن، شعرها مغطي وشها","e":"A woman in the corner, her hair over her face","m":437},{"t":"البنت اسمها سلمى، وأخوها يوسف مش بيرد من امبارح","e":"The girl is Salma; her brother Youssef has not answered since yesterday","m":454},{"t":"جبهته سقعة زي التلج","e":"His forehead is cold as ice","m":462},{"t":"مفيش نبض، والصدر بيطلع وينزل لوحده","e":"No pulse, and his chest rises and falls on its own","m":473},{"t":"«ندهت كتير، محدش سمعني غيرك»","e":"\"I called so many times, nobody heard me but you\"","m":486},{"t":"ورقاية خمسة جنيه قديمة في إيده","e":"An old five-pound note in his hand","m":501},{"t":"الست لفت: مفيش وش، ظلمة","e":"The woman turns: no face, just darkness","m":511},{"t":"«ما تمشيش من نفس الباب، ارجع من التاني»","e":"\"Do not leave by the same door, go back through the other one\"","m":519},{"t":"عين الولد: حاجة سودا واسعة بتبص عليه","e":"The boy's eyes open: something wide and black looks at him","m":544}]},{"t":"الهروب","e":"The escape","m":556,"k":[{"t":"السلم بقى أطول والنور بيطفي ورا كل درجة","e":"The staircase grows longer and the light dies behind each step","m":556},{"t":"صوت بنت بتبكي وست بتقول اسمه","e":"A girl crying and a woman saying his name","m":573},{"t":"قفل الباب وقعد على الأرض لحد الصبح","e":"He locks the door and sits on the floor until morning","m":592}]},{"t":"الحقيقة","e":"The truth","m":601,"k":[{"t":"فتحي وصل، شاف وشه، وما سألش","e":"Fathi arrives, looks at his face and asks nothing","m":601},{"t":"«العمارة دي اتحرقت من ٢٠ سنة»","e":"\"This building burned down twenty years ago\"","m":636},{"t":"تلات أدوار وسبع عائلات، وفي التالت ست وأولادها","e":"Three floors and seven families; on the third, a woman and her children","m":644},{"t":"الست كانت ممرضة في المستشفى التعليمي","e":"She was a nurse at the teaching hospital","m":652},{"t":"الولد سخن، واتصلت بالصيدلية كتير، ومحدش رد","e":"The boy had a fever; she called the pharmacy many times and nobody answered","m":661},{"t":"الصبح لقوا العمارة محروقة والست وأولادها جوه","e":"In the morning they found the building burned with her and her children inside","m":671},{"t":"بقالها ٢٠ سنة بتتصل كل ليلة الساعة ٣","e":"She has called every night at three for twenty years","m":677},{"t":"هاني أول واحد طلع","e":"Hany is the first to go up","m":684},{"t":"الورقاية من ٢٠٠٥، سنة الحريقة","e":"The note is from 2005, the year of the fire","m":702}]},{"t":"النهاية","e":"The ending","m":709,"k":[{"t":"التليفون رن تاني، وفتحي بيقوله: ما تردش","e":"The phone rings again, and Fathi says: do not answer","m":716},{"t":"هاني سمع الصوت من غير ما يرفع السماعة","e":"Hany hears the voice without lifting the receiver","m":723},{"t":"«أخويا بقى أحسن، شكرًا إنك طلعت»","e":"\"My brother is better, thank you for coming up\"","m":732},{"t":"«تعالى تاني بكرة، الست عايزة تشكرك»","e":"\"Come again tomorrow, the woman wants to thank you\"","m":738},{"t":"ساب الشغل بعد أسبوع وساب المفاتيح زي اللي قبله","e":"He quits after a week and leaves the keys like the man before him","m":748},{"t":"البنت لسه بتتصل","e":"The girl is still calling","m":762},{"t":"حكاية جديدة كل يوم نص الليل بالضبط","e":"A new story every day at exactly midnight","m":777}]}],"ar":[{"p":["حكاية رعب في صيدلية ليلية في طنطا. تليفون قديم بيرن في وقت ممنوع، وطلب مش طبيعي، وقاعدة واحدة اتكسرت فتحت الباب لحاجة مستنية من ٢٠ سنة."]},{"h":"المكان والناس","p":["هاني صيدلي عنده ٢٥ سنة، واقف وردية الليل في صيدلية في شارع صغير من غير اسم. أبوه على الغسيل الكلوي، والفلوس ناقصة، والماجستير محتاج مصاريف، فليل هاني هو اللي بيدفع 0:29."]},{"h":"تلات قواعد","p":["الدكتور فتحي، صاحب الصيدلية، بيسلمه تلات قواعد قبل ما يمشي: الباب ما يتفتحش بعد ١٢ 1:12، المخزن تحت ما يتنزلوش الساعة ٣ 1:21، والتليفون الأسود ما تردش عليه مهما رن 1:31. فتحي مش بيهزر، ووشه أصفر، وساب مفاتيحه ومشي 1:53. واللي كان قبله سمع التليفون شهرين وما ردش، وفي الآخر مشي 2:02."]},{"h":"الليلة ٦١","p":["٦٠ ليلة والتليفون ساكت. في الليلة ٦١ إلا دقيقة بتبدأ الرنة القديمة التقيلة 3:04، والرفوف بتتهز، وإيد هاني بتطلع لوحدها وترفع السماعة 3:58.","على الخط بنت صغيرة مبحوحة من العياط: أخوها سخن، وماما مش عارفة تعمل إيه 4:26. وقالت إنها في العمارة اللي ورا الصيدلية، الدور التالت 4:33، بس ورا الصيدلية أرض فاضية من أول يوم شغل 4:41."]},{"h":"العمارة","p":["هاني بينسى القاعدة الأولى، بياخد دوا الحرارة والترمومتر ويخرج في المطر 5:49. الأرض الفاضية بقى فيها عمارة قديمة تلات أدوار، شباك واحد بنور شمعة 6:05. سلم تراب، وريحة حريق قديم 6:24، وخطوات فوقه ومفيش حد 6:36."]},{"h":"الأوضة","p":["ولد نايم، وبنت واقفة إيديها على بقها 6:59، وست قاعدة في الركن شعرها مغطي وشها 7:17. البنت اسمها سلمى وأخوها يوسف 7:34. جبهته سقعة زي التلج، ومفيش نبض، والصدر بيطلع وينزل لوحده 7:53.","البنت بتقول «ندهت كتير ومحدش سمعني غيرك» 8:06، وبتديله ورقاية خمسة جنيه قديمة 8:21. الست بتلف: مفيش وش، ظلمة 8:31، وبتقوله ما يمشيش من نفس الباب 8:39. وبعدين عين الولد بتفتح: حاجة سودا واسعة 9:04."]},{"h":"الهروب والحقيقة","p":["هاني بيجري، والسلم بيطول والنور بيطفي وراه 9:16، وبيقفل الباب ويقعد على الأرض لحد الصبح 9:52.","فتحي بيوصل ويشوف وشه وما بيسألش 10:01، وبعدين بيحكي: العمارة دي اتحرقت من ٢٠ سنة 10:36. الست كانت ممرضة في المستشفى التعليمي، والولد سخن في ليلة برد، واتصلت بالصيدلية كتير ومحدش رد 11:01، والصبح لقوا العمارة محروقة والست وأولادها جوه 11:11.","بقالها ٢٠ سنة بتتصل كل ليلة الساعة ٣، وهو أول واحد طلع 11:24. والورقاية الخمسة جنيه تاريخها ٢٠٠٥، نفس سنة الحريقة 11:42."]},{"h":"النهاية","p":["التليفون بيرن تاني، وفتحي بيقوله ما تردش 11:56. بس المرة دي هاني بيسمع الصوت من غير ما يرفع السماعة: «أخويا بقى أحسن، شكرًا إنك طلعت، بس تعالى تاني بكرة عشان الست عايزة تشكرك» 12:12.","هاني بيسيب الشغل بعد أسبوع وبيسيب المفاتيح على الكاونتر زي اللي قبله 12:28. بس فيه حاجة واحدة ما عرفهاش: البنت لسه بتتصل 12:42. ولو سمعت تليفون بيرن في وقت غريب، فكر مرتين قبل ما ترد 12:51."]}],"en":[{"p":["A horror story set in a night pharmacy in Tanta. An old phone rings at a forbidden hour, the request is not normal, and one broken rule opens the door to something that has waited twenty years."]},{"h":"The place and the people","p":["Hany is a 25-year-old pharmacist on the night shift, in a pharmacy on a small unnamed street. His father is on dialysis, money is short and his master’s needs fees, so the night is what pays 0:29."]},{"h":"Three rules","p":["Dr Fathi, the owner, hands him three rules before he leaves: the door does not open after midnight 1:12, nobody goes down to the basement at three 1:21, and the black phone is never answered, however long it rings 1:31. Fathi is not joking: his face goes yellow and he leaves his keys and walks out 1:53. The man before Hany heard it for two months, never answered, and quit 2:02."]},{"h":"Night 61","p":["Sixty nights and the phone stays silent. On night 61, a minute short, the old heavy ring starts 3:04, the shelves shake, and Hany’s hand lifts the receiver on its own 3:58.","A small hoarse girl’s voice: her brother is burning up and her mother does not know what to do 4:26. She says they are in the building behind the pharmacy, third floor 4:33, but behind the pharmacy is empty ground, and has been since his first day 4:41."]},{"h":"The building","p":["Hany forgets the first rule, packs fever medicine and a thermometer and walks out into the rain 5:49. The empty lot now holds an old three-storey building with one window lit by a candle 6:05. Dust on the stairs, the smell of an old fire 6:24, footsteps above him and nobody there 6:36."]},{"h":"The room","p":["A boy asleep, a girl standing with her hand over her mouth 6:59, and a woman sitting in the corner with her hair over her face 7:17. The girl is Salma, the boy is Youssef 7:34. His forehead is cold as ice, there is no pulse, and his chest rises and falls on its own 7:53.","“I called so many times, nobody heard me but you” 8:06, and she puts an old five-pound note in his hand 8:21. The woman turns: no face, just darkness 8:31, and tells him not to leave by the same door 8:39. Then the boy opens his eyes: something wide and black looks at him 9:04."]},{"h":"The escape and the truth","p":["Hany runs, the staircase grows longer and the light goes out behind him 9:16, and he locks the door and sits on the floor until morning 9:52.","Fathi arrives, looks at his face and asks nothing 10:01, then tells him: the building burned down twenty years ago 10:36. The woman was a nurse at the teaching hospital, the boy had a fever on a cold night, she called the pharmacy many times and nobody answered 11:01, and in the morning they found the building burned with her and her children inside 11:11.","The girl has called every night at three for twenty years, and Hany is the first to go up 11:24. The five-pound note is dated 2005, the year of the fire 11:42."]},{"h":"The ending","p":["The phone rings again and Fathi says do not answer 11:56. This time Hany hears the voice without lifting the receiver: “my brother is better, thank you for coming up, but come again tomorrow, the woman wants to thank you” 12:12.","Hany quits after a week and leaves the keys on the counter like the man before him 12:28. One thing he never knew: the girl is still calling 12:42. And if a phone rings at a strange hour, think twice before you answer 12:51."]}]};</script>
+<script>
+(function(){
+  'use strict';
+  var SEG = DATA.segments, MAP = DATA.map, VID = DATA.videoId, DUR = DATA.duration;
+  var LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : (localStorage.getItem('lang') || 'ar');
+  var T = {
+    ar: {
+      title:'التليفون الأسود', fact:'حكاوي الضلمة · الحلقة 3 · 13:07',
+      intro:'الحلقة كاملة فوق، وتحتها خريطة ذهنية كل نقطة فيها بتوصل الفيديو لثانيتها. وكمان ملخص بالعربي والإنجليزي، وبحث في كلام الحلقة، وشات يجاوب من كلام الحلقة بس.',
+      mapH:'الخريطة الذهنية', mapSub:'دوس على أي نقطة، والفيديو هيقف عند اللحظة اللي اتقالت فيها.',
+      openAll:'افتح الكل', foldAll:'اطوِ الكل',
+      sumH:'الملخص', sumSub:'ملخص الحلقة بالعربي. دوس على English فوق عشان تشوفه بالإنجليزي. الأوقات اللي في النص بتوصل للفيديو.',
+      findH:'دوّر في كلام الحلقة', findSub:'اكتب كلمة أو اسم، وهتلاقي اللحظة اللي اتقالت فيها.', findPh:'اكتب كلمة…',
+      noHits:'مفيش نتيجة للكلمة دي. جرّب كلمة تانية.',
+      trH:'نص الحلقة', trSub:'تفريغ يوتيوب التلقائي، ممكن يكون فيه أخطاء سمع.', trMore:'اعرض النص كامل', trLess:'اطوِ النص',
+      foot:'الحلقة والكلام لوليد كمال · حكاوي الضلمة. الصفحة دي ملخص وخريطة للنص، والنص تفريغ يوتيوب التلقائي ومنسّق يدويًا.',
+      chatBtn:'اسأل عن الحلقة', panelH:'اسأل عن الحلقة',
+      chatIntro:'اسأل أي حاجة عن الحلقة، والرد هيكون من كلامها ومعاه اللحظة اللي اتقالت فيها.',
+      chatPh:'اكتب سؤالك…', chatFoot:'الإجابات من خدمة ذكاء اصطناعي مجانية، وممكن تغلط. ارجع للحلقة.',
+      chatChips:['مين الست اللي في الأوضة؟','إيه التلات قواعد؟','إيه حكاية الجنيه الخمسة؟','إيه اللي حصل في الآخر؟'],
+      wait:'بيفكر…', errNet:'الشات مش راجل دلوقتي. جرّب تاني بعد شوية.', errEmpty:'اكتب سؤالك الأول.',
+      nowPlaying:'شغال دلوقتي', nowIdle:'دوس على أي نقطة تحت عشان تبدأ من مكانها.', nowAt:'من'
+    },
+    en: {
+      title:'The Black Phone', fact:'Tales of Darkness · Episode 3 · 13:07',
+      intro:'The full episode above, and under it a mind map where every point jumps the video to its second. Plus a summary in Arabic and English, a search over what is said, and a chat that answers from the episode itself.',
+      mapH:'Mind map', mapSub:'Tap any point and the video jumps to the moment it is said.',
+      openAll:'Open all', foldAll:'Fold all',
+      sumH:'Summary', sumSub:'The story in Arabic, then in English. Timestamps in the text jump the video.',
+      findH:'Search the episode', findSub:'Type a word or a name to find the moment it is said.', findPh:'Type a word…',
+      noHits:'Nothing for that word. Try another one.',
+      trH:'Transcript', trSub:'YouTube auto transcript; it can contain misheard words.', trMore:'Show the full transcript', trLess:'Fold the transcript',
+      foot:'Episode and words by Walid Kamal · Tales of Darkness. This page is a summary and map of the text; the transcript is YouTube auto captions, lightly cleaned.',
+      chatBtn:'Ask the episode', panelH:'Ask the episode',
+      chatIntro:'Ask anything about the episode. The answer comes from what is said in it, with the moment attached.',
+      chatPh:'Type your question…', chatFoot:'Answers come from a free AI service and can be wrong. Check the episode.',
+      chatChips:['Who is the woman in the room?','What are the three rules?','What is the five-pound note about?','How does it end?'],
+      wait:'Thinking…', errNet:'The chat is not answering right now. Try again in a moment.', errEmpty:'Type your question first.',
+      nowPlaying:'Now playing', nowIdle:'Tap any point below to start from its moment.', nowAt:'at'
+    }
+  }[LANG];
+
+  var $ = function(s){ return document.querySelector(s); };
+  var fmt = function(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  /* ---------- player ---------- */
+  var player = null, ready = false, apiFailed = false, active = null;
+  var frame = $('#frame');
+  function setSrc(t){
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?start=' + Math.floor(t) + '&autoplay=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+  }
+  setSrc(0);
+  window.onYouTubeIframeAPIReady = function(){
+    try {
+      player = new YT.Player('frame', {
+        events: {
+          onReady: function(){ ready = true; },
+          onStateChange: function(e){ if (e.data === 1) markLoop(); }
+        }
+      });
+    } catch (e) { apiFailed = true; }
+  };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = function(){ apiFailed = true; };
+  document.head.appendChild(tag);
+
+  function seek(t){
+    active = Math.floor(t);
+    if (ready && player && player.seekTo) {
+      try { player.seekTo(active, true); player.playVideo(); } catch (e) { setSrc(active); }
+    } else {
+      setSrc(active);
+    }
+    paint();
+    if (window.matchMedia('(max-width: 899px)').matches) {
+      var hold = document.querySelector('.player-hold');
+      if (hold) hold.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+
+  /* ---------- mind map ---------- */
+  var open = {};
+  MAP.forEach(function(_, i){ open['b' + i] = true; });
+  var flat = [];
+  function walk(nodes, path, depth){
+    nodes.forEach(function(n, i){
+      var id = path === 'b' ? 'b' + i : path + '.' + i;
+      n._id = id; n._depth = depth; flat.push(n);
+      if (n.k) walk(n.k, id, depth + 1);
+    });
+  }
+  walk(MAP, 'b', 0);
+
+  function nodeHtml(n){
+    var label = LANG === 'en' ? n.e : n.t;
+    var sub = LANG === 'en' ? (n.es || '') : (n.s || '');
+    var kids = n.k && n.k.length;
+    var isOpen = !!open[n._id];
+    var h = '<li><div class="row' + (n._depth ? ' kid' : '') + '" style="padding-inline-start:' + (n._depth * 14) + 'px">';
+    h += kids
+      ? '<button class="tg" type="button" data-tg="' + n._id + '" aria-expanded="' + isOpen + '">' + (isOpen ? '−' : '+') + '</button>'
+      : '<span class="dot" aria-hidden="true"></span>';
+    h += '<button class="node" type="button" data-m="' + n.m + '" id="n-' + n._id + '">'
+       + '<span class="node-line"><span class="node-t">' + esc(label) + '</span><span class="node-m">' + fmt(n.m) + '</span></span>'
+       + (sub ? '<span class="node-s">' + esc(sub) + '</span>' : '')
+       + '</button></div>';
+    if (kids) {
+      h += '<ul' + (isOpen ? '' : ' hidden') + '>' + n.k.map(nodeHtml).join('') + '</ul>';
+    }
+    return h + '</li>';
+  }
+  function drawMap(){ $('#tree').innerHTML = MAP.map(nodeHtml).join(''); }
+  function paint(){
+    document.querySelectorAll('.node.on').forEach(function(el){ el.classList.remove('on'); });
+    if (active === null) return;
+    var cur = null;
+    flat.forEach(function(n){ if (n._depth > 0 && n.m <= active + 1) cur = n; });
+    if (cur) { var el = document.getElementById('n-' + cur._id); if (el) el.classList.add('on'); }
+  }
+
+  /* ---------- timestamps inside text ---------- */
+  var deAr = function(v){
+    return String(v).replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+  };
+  function withTs(text){
+    return deAr(text).split(/(\d{1,2}:\d{2})/g).map(function(part, i, arr){
+      if (/^\d{1,2}:\d{2}$/.test(part)) {
+        var p = part.split(':'), t = (+p[0]) * 60 + (+p[1]);
+        return '<button class="ts" type="button" data-m="' + t + '">' + part + '</button>';
+      }
+      return esc(part);
+    }).join('');
+  }
+
+  /* ---------- summary ---------- */
+  function drawSummary(){
+    $('#sumAr').innerHTML = DATA.ar.map(function(b){
+      return '<div class="blk">' + (b.h ? '<h3>' + esc(b.h) + '</h3>' : '') + b.p.map(function(p){ return '<p>' + withTs(p) + '</p>'; }).join('') + '</div>';
+    }).join('');
+    $('#sumEn').innerHTML = '<h3 class="kicker">In one minute</h3>' + DATA.en.map(function(b){
+      return '<div class="blk">' + (b.h ? '<h3>' + esc(b.h) + '</h3>' : '') + b.p.map(function(p){ return '<p>' + withTs(p) + '</p>'; }).join('') + '</div>';
+    }).join('');
+    $('#sumAr').hidden = LANG !== 'ar';
+    $('#sumEn').hidden = LANG !== 'en';
+  }
+
+  /* ---------- transcript + search ---------- */
+  var showAll = false;
+  function drawTr(){
+    var list = showAll ? SEG : SEG.slice(0, 10);
+    $('#tr').innerHTML = list.map(function(s){
+      return '<li><button class="ts" type="button" data-m="' + s.t + '">' + fmt(s.t) + '</button><span>' + esc(s.x) + '</span></li>';
+    }).join('');
+    $('#trMore').textContent = showAll ? T.trLess : T.trMore + ' (' + SEG.length + ')';
+  }
+  var norm = function(v){
+    return String(v).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي')
+      .replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .replace(/[^\u0621-\u064Aa-zA-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  };
+  function search(q){
+    var terms = norm(q).split(' ').filter(Boolean);
+    if (!terms.length) return [];
+    return SEG.map(function(s){ return { s:s, n:norm(s.x) }; })
+      .filter(function(r){ return terms.every(function(t){ return r.n.indexOf(t) >= 0; }); })
+      .slice(0, 12).map(function(r){ return r.s; });
+  }
+  function runSearch(){
+    var q = $('#q').value.trim();
+    var hits = search(q);
+    var ul = $('#hits'), none = $('#noHits');
+    if (!q) { ul.hidden = true; none.hidden = true; ul.innerHTML = ''; return; }
+    ul.innerHTML = hits.map(function(s){
+      return '<li><button class="ts" type="button" data-m="' + s.t + '">' + fmt(s.t) + '</button><span>' + esc(s.x) + '</span></li>';
+    }).join('');
+    ul.hidden = !hits.length; none.hidden = !!hits.length;
+  }
+
+  /* ---------- chat ---------- */
+  var history = [], busy = false;
+  function logEl(cls, html){
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    d.innerHTML = html;
+    $('#log').appendChild(d);
+    $('#log').scrollTop = $('#log').scrollHeight;
+    return d;
+  }
+  function chatIntro(){
+    $('#log').innerHTML = '<p class="logintro">' + esc(T.chatIntro) + '</p>';
+    var c = document.createElement('div');
+    c.className = 'chips';
+    T.chatChips.forEach(function(q){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = q;
+      b.onclick = function(){ ask(q); };
+      c.appendChild(b);
+    });
+    $('#log').appendChild(c);
+  }
+  function chunks(q){
+    var terms = norm(q).split(' ').filter(Boolean);
+    var scored = SEG.map(function(s){
+      var n = norm(s.x), score = 0;
+      terms.forEach(function(t){ if (t.length > 1 && n.indexOf(t) >= 0) score += t.length; });
+      return { s:s, score:score };
+    });
+    scored.sort(function(a, b){ return b.score - a.score; });
+    var top = scored.slice(0, 8).sort(function(a, b){ return a.s.t - b.s.t; });
+    return top.map(function(x){ return '[' + fmt(x.s.t) + '] ' + x.s.x; }).join('\n');
+  }
+  function ask(q){
+    q = String(q || '').trim();
+    if (busy) return;
+    if (!q) { logEl('err', esc(T.errEmpty)); return; }
+    busy = true; $('#send').disabled = true; $('#chatQ').value = '';
+    if (!history.length) $('#log').innerHTML = '';
+    logEl('q', esc(q));
+    var wait = logEl('wait', esc(T.wait));
+    var sys = LANG === 'ar'
+      ? 'أنت مساعد بيجاوب عن حلقة رعب مصرية اسمها «التليفون الأسود | حكاوي الضلمة: الحلقة 3». البطل هاني، صيدلي ليلي في طنطا، الدكتور فتحي صاحب الصيدلية، والبنت سلمى وأخوها يوسف والست اللي من غير وش. هتوصلك مقاطع من نص الحلقة بأوقاتها. جاوب بالمصري، من المقاطع دي بس، ومتخترعش أي حاجة مش فيها. لو الإجابة مش موجودة قول: «الحلقة مش بتقول كده في الجزء اللي عندي». وكل معلومة تحط جانبها وقتها بين قوسين مربعين بأرقام إنجليزية بالشكل [4:26]، بالأرقام اللاتينية مش العربية. خليك قصير: من سطر لثلاثة.'
+      : 'You answer questions about an Egyptian horror episode, "The Black Phone | Tales of Darkness: Episode 3". Hany is a night pharmacist in Tanta, Dr Fathi owns the pharmacy, Salma is the girl, Youssef her brother, and there is a faceless woman. You get transcript excerpts with timestamps. Answer in English, only from those excerpts, and never invent anything. If it is not there, say: "The episode does not say that in the part I have." Put each fact with its timestamp in square brackets using latin digits, like [4:26]. Keep it to one to three lines.';
+    var user = (LANG === 'ar' ? 'المقاطع:\n' : 'Excerpts:\n') + chunks(q) + '\n\n' + (LANG === 'ar' ? 'السؤال: ' : 'Question: ') + q;
+
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 45000);
+    fetch('https://text.pollinations.ai/openai', {
+      method:'POST',
+      headers:{ 'content-type':'application/json' },
+      body: JSON.stringify({
+        model:'openai',
+        temperature:0.3,
+        referrer:'walid-episode-map',
+        messages:[{ role:'system', content:sys }].concat(history.slice(-4)).concat([{ role:'user', content:user }])
+      }),
+      signal: ctl.signal
+    }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(j){
+        var answer = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || '').trim();
+        if (!answer) throw new Error('empty');
+        wait.remove();
+        logEl('a', withTs(answer));
+        history.push({ role:'user', content:q }, { role:'assistant', content:answer });
+      })
+      .catch(function(){
+        wait.remove();
+        logEl('err', esc(T.errNet));
+      })
+      .then(function(){
+        clearTimeout(timer);
+        busy = false; $('#send').disabled = false; $('#chatQ').focus();
+      });
+  }
+
+  /* ---------- language ---------- */
+  function drawLang(){
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    $('#title').textContent = T.title;
+    $('#fact').textContent = T.fact;
+    $('#intro').textContent = T.intro;
+    $('#mapH').textContent = T.mapH;
+    $('#mapSub').textContent = T.mapSub;
+    $('#openAll').textContent = T.openAll;
+    $('#foldAll').textContent = T.foldAll;
+    $('#sumH').textContent = T.sumH;
+    $('#sumSub').textContent = T.sumSub;
+    $('#findH').textContent = T.findH;
+    $('#findSub').textContent = T.findSub;
+    $('#q').placeholder = T.findPh;
+    $('#noHits').textContent = T.noHits;
+    $('#trH').textContent = T.trH;
+    $('#trSub').textContent = T.trSub;
+    $('#foot').textContent = T.foot;
+    $('#chatBtnTxt').textContent = T.chatBtn;
+    $('#panelH').textContent = T.panelH;
+    $('#chatQ').placeholder = T.chatPh;
+    $('#chatFoot').textContent = T.chatFoot;
+    $('#lang').textContent = LANG === 'ar' ? 'English' : 'العربية';
+    document.title = T.title + ' · ' + T.fact;
+    $('#chips').innerHTML = ['العمارة', 'التليفون', '٢٠٠٥', 'الست', 'القواعد'].map(function(c){
+      return '<button class="chip" type="button" data-chip="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    drawMap(); drawSummary(); drawTr(); paint(); chatIntro();
+    var nb = $('#nowbar');
+    nb.innerHTML = active === null ? esc(T.nowIdle) : esc(T.nowPlaying) + ' · <b>' + fmt(active) + '</b>';
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-m]');
+    if (t) { seek(+t.getAttribute('data-m')); return; }
+    var tg = e.target.closest('[data-tg]');
+    if (tg) {
+      var id = tg.getAttribute('data-tg'), li = tg.closest('li');
+      var ul = li.querySelector('ul');
+      if (!ul) return;
+      var isOpen = !ul.hidden;
+      ul.hidden = isOpen;
+      tg.textContent = isOpen ? '+' : '−';
+      tg.setAttribute('aria-expanded', String(!isOpen));
+      open[id] = !isOpen;
+      return;
+    }
+    var chip = e.target.closest('[data-chip]');
+    if (chip) { $('#q').value = chip.getAttribute('data-chip'); runSearch(); }
+  });
+  $('#q').addEventListener('input', runSearch);
+  $('#openAll').addEventListener('click', function(){
+    MAP.forEach(function(_, i){ open['b' + i] = true; });
+    drawMap(); paint();
+  });
+  $('#foldAll').addEventListener('click', function(){ open = {}; drawMap(); paint(); });
+  $('#trMore').addEventListener('click', function(){ showAll = !showAll; drawTr(); });
+  $('#lang').addEventListener('click', function(){
+    LANG = LANG === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('lang', LANG);
+    history = [];
+    drawLang();
+  });
+  $('#chatBtn').addEventListener('click', function(){
+    $('#panel').classList.toggle('open');
+    $('#chatQ').focus();
+  });
+  $('#closeChat').addEventListener('click', function(){ $('#panel').classList.remove('open'); });
+  $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); ask($('#chatQ').value); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('#panel').classList.remove('open'); });
+
+  /* highlight what is playing */
+  var markTimer = null;
+  function markLoop(){
+    if (markTimer) return;
+    markTimer = setInterval(function(){
+      if (!ready || !player || !player.getCurrentTime) return;
+      var t = 0;
+      try { t = player.getCurrentTime(); } catch (e) { return; }
+      if (t > 0.5) { active = Math.floor(t); paint(); }
+    }, 1000);
+  }
+
+  /* keep the video in view while reading the map (desktop) */
+  var hold = document.querySelector('.player-hold'), ph = document.getElementById('ph');
+  var holdTop = 0, holdH = 0;
+  function measure(){
+    document.body.classList.remove('float'); ph.style.height = '0px';
+    var r = hold.getBoundingClientRect();
+    holdTop = r.top + window.scrollY; holdH = r.height;
+  }
+  function onScroll(){
+    if (window.innerWidth < 900) { if (document.body.classList.contains('float')) measure(); return; }
+    if (!holdH) measure();
+    var should = window.scrollY > holdTop + holdH - 40;
+    var is = document.body.classList.contains('float');
+    if (should && !is) { ph.style.height = holdH + 'px'; document.body.classList.add('float'); }
+    else if (!should && is) { document.body.classList.remove('float'); ph.style.height = '0px'; }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', function(){ holdH = 0; onScroll(); });
+  window.addEventListener('load', function(){ measure(); onScroll(); });
+  setTimeout(function(){ measure(); onScroll(); }, 800);
+
+  drawLang();
+  runSearch();
+  setInterval(function(){
+    if (active === null) return;
+    var nb = $('#nowbar');
+    if (nb) nb.innerHTML = esc(T.nowPlaying) + ' · <b>' + fmt(active) + '</b>';
+  }, 2000);
+})();
+</script>
+</body>
+</html>
