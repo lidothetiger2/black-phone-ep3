@@ -379,16 +379,37 @@ footer{margin:40px 0 80px;color:var(--ink2);font-size:12.5px;border-top:1px soli
     });
     $('#log').appendChild(c);
   }
-  function chunks(q){
-    var terms = norm(q).split(' ').filter(Boolean);
-    var scored = SEG.map(function(s){
-      var n = norm(s.x), score = 0;
-      terms.forEach(function(t){ if (t.length > 1 && n.indexOf(t) >= 0) score += t.length; });
-      return { s:s, score:score };
+  var STRIP = function(t){ return t.replace(/^(وال|بال|كال|فال|لل|ال)/,'').replace(/(ها|هم|ه|ات|ين|ون|ي)$/,''); };
+  function stemGroups(q){
+    return norm(q).split(' ').filter(function(t){ return t.length > 1; }).map(function(t){
+      var out = [t], st = STRIP(t);
+      if (st !== t && st.length > 1) out.push(st);
+      return out;
     });
-    scored.sort(function(a, b){ return b.score - a.score; });
-    var top = scored.slice(0, 8).sort(function(a, b){ return a.s.t - b.s.t; });
-    return top.map(function(x){ return '[' + fmt(x.s.t) + '] ' + x.s.x; }).join('\n');
+  }
+  var NORM = SEG.map(function(s){ return norm(s.x); });
+  function chunks(q){
+    var groups = stemGroups(q), N = NORM.length;
+    var df = function(g){
+      var c = 0;
+      NORM.forEach(function(n){
+        for (var i = 0; i < g.length; i++) { if (n.indexOf(g[i]) >= 0) { c++; return; } }
+      });
+      return c || 1;
+    };
+    var scored = SEG.map(function(s, idx){
+      var n = NORM[idx], sc = 0;
+      groups.forEach(function(g){
+        var hit = false;
+        for (var i = 0; i < g.length; i++) { if (n.indexOf(g[i]) >= 0) { hit = true; break; } }
+        if (hit) sc += Math.max(g[0].length, 3) * Math.max(Math.log(N / df(g)), 0.35);
+      });
+      return { s:s, sc:sc };
+    });
+    scored.sort(function(a, b){ return b.sc - a.sc; });
+    return scored.slice(0, 8).filter(function(x){ return x.sc > 0; })
+      .sort(function(a, b){ return a.s.t - b.s.t; })
+      .map(function(x){ return '[' + fmt(x.s.t) + '] ' + x.s.x; }).join('\n');
   }
   function ask(q){
     q = String(q || '').trim();
